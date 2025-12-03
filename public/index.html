@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Fullstack App</title>
+</head>
+<body>
+  <h1>Frontend + Backend Demo</h1>
+
+  <button id="getMessageBtn">Get Message from Server</button>
+
+  <p id="message"></p>
+
+  <script>
+    const button = document.getElementById("getMessageBtn");
+    const messageEl = document.getElementById("message");
+
+    button.addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/message");
+        const data = await res.json();
+        messageEl.textContent = data.message;
+      } catch (err) {
+        console.error(err);
+        messageEl.textContent = "Error talking to backend.";
+      }
+    });
+  </script>
+</body>
+</html>
